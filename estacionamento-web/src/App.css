@@ -4,6 +4,10 @@
   min-height: 100vh;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -16,8 +20,10 @@ body {
   min-height: 100vh;
 }
 
+/* Menu lateral */
 .sidebar {
   width: 240px;
+  flex-shrink: 0;
   background-color: #ffffff;
   padding: 25px;
   border-right: 1px solid #e2e8f0;
@@ -41,15 +47,19 @@ body {
   background-color: #eff6ff;
 }
 
+/* Conteúdo */
 .content {
   flex: 1;
+  min-width: 0;
   padding: 40px;
 }
+
 .cabecalho {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 30px;
+  gap: 15px;
 }
 
 .botao-adicionar {
@@ -61,6 +71,11 @@ body {
   cursor: pointer;
 }
 
+.botao-adicionar:hover {
+  background-color: #1d4ed8;
+}
+
+/* Tabelas */
 .tabela-container {
   background-color: white;
   border-radius: 8px;
@@ -91,105 +106,8 @@ td button {
   border: none;
   border-radius: 5px;
 }
-.formulario {
-  background-color: white;
-  padding: 25px;
-  border-radius: 8px;
-  margin-bottom: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  max-width: 450px;
-}
 
-.formulario input {
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 15px;
-}
-
-.formulario button {
-  padding: 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-/* Fundo escurecido atrás da janela */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.45);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  z-index: 1000;
-}
-
-/* Janela do formulário */
-.modal {
-  background: white;
-  width: 400px;
-  max-width: 90%;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
-}
-
-.modal h2 {
-  margin-top: 0;
-  margin-bottom: 25px;
-}
-
-.modal input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin-bottom: 15px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.modal-botoes {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.botao-salvar {
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.botao-salvar:hover {
-  background: #1d4ed8;
-}
-
-.botao-cancelar {
-  background: #e5e7eb;
-  color: #333;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.botao-cancelar:hover {
-  background: #d1d5db;
-}
-
-/* Fundo escurecido */
+/* Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -198,17 +116,16 @@ td button {
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  padding: 15px;
 }
 
-/* Caixa central */
 .modal {
   background: #ffffff;
   width: 420px;
-  max-width: 90%;
+  max-width: 100%;
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  box-sizing: border-box;
 }
 
 .modal h2 {
@@ -217,19 +134,18 @@ td button {
   color: #1f2937;
 }
 
-/* Campos */
-.modal input {
+.modal input,
+.modal select {
   display: block;
   width: 100%;
   padding: 12px;
   margin-bottom: 15px;
   border: 1px solid #d1d5db;
   border-radius: 7px;
-  box-sizing: border-box;
   font-size: 15px;
+  background-color: white;
 }
 
-/* Botões */
 .modal-botoes {
   display: flex;
   justify-content: flex-end;
@@ -261,4 +177,273 @@ td button {
 
 .botao-cancelar:hover {
   background: #d1d5db;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 160px;
+    padding: 15px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* FORMULÁRIO DE MOVIMENTAÇÕES */
+.movimentacao-form {
+    width: 100%;
+    max-width: 650px;
+    min-height: 190px;
+    margin: 25px auto 35px;
+    padding: 30px 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.movimentacao-form h2 {
+    margin: 0;
+    text-align: left;
+    font-size: 22px;
+}
+
+.movimentacao-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.movimentacao-form button {
+    width: fit-content;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.movimentacao-form button:hover {
+    background: #1d4ed8;
+}
+
+/* MENU LATERAL */
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 45px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav p {
+    padding: 14px 18px;
+    margin: 0;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar nav p:hover {
+    background: #e8efff;
+    color: #2563eb;
+}
+
+/* TÍTULOS DAS PÁGINAS */
+.content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #172554;
+    letter-spacing: -0.8px;
+    margin-bottom: 30px;
+}
+
+.content h2 {
+    color: #1e293b;
+    font-weight: 600;
+}
+/* CENTRALIZAR FORMULÁRIO DE ENTRADA */
+.movimentacao-form {
+    align-items: center;
+    text-align: center;
+}
+
+.movimentacao-form h2 {
+    text-align: center;
+}
+
+.movimentacao-form select {
+    max-width: 450px;
+}
+
+.movimentacao-form button {
+    align-self: center;
+}
+
+/* TÍTULOS PRINCIPAIS */
+.content h1 {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* TÍTULOS DAS SEÇÕES */
+.content h2 {
+    font-size: 24px;
+}
+
+/* CONTROLE DE VAGAS */
+
+.resumo-vagas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.resumo-vagas div {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.resumo-vagas h2 {
+    font-size: 30px;
+    color: #2563eb;
+    margin: 0 0 8px;
+}
+
+.resumo-vagas p {
+    margin: 0;
+    color: #64748b;
+}
+
+.barra-ocupacao {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.barra-ocupacao div {
+    height: 100%;
+    background: #2563eb;
+    transition: width 0.3s;
+}
+
+.legenda-vagas {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.grade-vagas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.vaga {
+    min-height: 85px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+.vaga.disponivel {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.vaga.ocupada {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+@media (max-width: 700px) {
+    .resumo-vagas {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-vagas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* DASHBOARD */
+
+.dashboard-subtitulo {
+    text-align: center;
+    color: #64748b;
+    margin-top: -20px;
+    margin-bottom: 35px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    border-left: 5px solid #2563eb;
+}
+
+.dashboard-card span {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.dashboard-card h2 {
+    font-size: 27px;
+    margin: 12px 0 0;
+    color: #172554;
+}
+
+.dashboard-historico-titulo {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
 }
