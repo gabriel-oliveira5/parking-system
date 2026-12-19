@@ -208,7 +208,11 @@ function App() {
         { method: "DELETE" }
       );
 
-      if (!resposta.ok) throw new Error("Erro ao excluir registro.");
+      if (!resposta.ok) {
+        // Mostra o motivo que a API enviou (ex.: cliente ainda tem veículos)
+        const motivo = await resposta.text();
+        throw new Error(motivo || "Erro ao excluir registro.");
+      }
 
       if (tipoExclusao === "cliente") {
         setClientes(lista => lista.filter(c => c.id !== itemParaExcluir));
