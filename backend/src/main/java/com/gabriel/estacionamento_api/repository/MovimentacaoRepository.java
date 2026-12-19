@@ -10,4 +10,6 @@ public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Inte
 
     long countByDataSaidaIsNull();
 
+    boolean existsByVeiculoId(Integer veiculoId);
+
 }

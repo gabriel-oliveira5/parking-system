@@ -1,4 +1,4 @@
-# 🅿️ Sistema de Estacionamento
+# 🅿️ ParkControl: Sistema de Estacionamento
 
 Sistema para gerenciar um estacionamento: cadastro de clientes e veículos, registro de entrada e saída e cálculo do valor por tempo de permanência.
 
@@ -12,7 +12,8 @@ O projeto tem uma interface web em **React** que conversa com uma **API REST em 
 - Cadastro de veículos ligados a um cliente
 - Registro de entrada e saída de veículos
 - Cálculo do valor por minutos, com opção de pacote
-- Lista dos veículos que estão no estacionamento agora
+- Dashboard com faturamento e ocupação
+- Mapa de vagas (50 vagas) com as livres e as ocupadas
 - Validação de CPF e de placa
 - Relatório mensal (versão de terminal)
 
@@ -25,9 +26,19 @@ O projeto tem uma interface web em **React** que conversa com uma **API REST em 
 | Banco de dados | MySQL |
 | Versão de terminal | Java puro, Scanner, ArrayList |
 
-<!-- Telas: coloque prints na pasta docs/ e mostre aqui, por exemplo:
-![Tela inicial](docs/tela-inicial.png)
--->
+## Telas
+
+### Dashboard
+![Dashboard com totais de clientes, veículos, vagas e faturamento](docs/dashboard.png)
+
+### Controle de vagas
+![Mapa das 50 vagas, livres em verde e ocupadas em vermelho](docs/controle-de-vagas.png)
+
+### Movimentações
+![Registro de entrada e saída de veículos](docs/movimentacoes.png)
+
+### Clientes
+![Lista de clientes com opções de editar e excluir](docs/clientes.png)
 
 ## Como rodar
 
@@ -86,7 +97,6 @@ docs/       imagens do README
 
 ## Próximos passos
 
-- [ ] Rotas de movimentação (entrada e saída) na API
 - [ ] Testes automatizados (JUnit)
 - [ ] Login para os funcionários
 - [ ] Deploy online do front e da API

@@ -4,6 +4,7 @@ package com.gabriel.estacionamento_api.service;
 import com.gabriel.estacionamento_api.entity.Cliente;
 import com.gabriel.estacionamento_api.entity.Veiculo;
 import com.gabriel.estacionamento_api.repository.ClienteRepository;
+import com.gabriel.estacionamento_api.repository.MovimentacaoRepository;
 import com.gabriel.estacionamento_api.repository.VeiculoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,12 +17,15 @@ public class VeiculoService {
 
     private final VeiculoRepository repository;
     private final ClienteRepository clienteRepository;
+    private final MovimentacaoRepository movimentacaoRepository;
 
     public VeiculoService(
             VeiculoRepository repository,
-            ClienteRepository clienteRepository) {
+            ClienteRepository clienteRepository,
+            MovimentacaoRepository movimentacaoRepository) {
         this.repository = repository;
         this.clienteRepository = clienteRepository;
+        this.movimentacaoRepository = movimentacaoRepository;
     }
 
     public Veiculo cadastrarVeiculo(Veiculo veiculo) {
@@ -59,6 +63,22 @@ public class VeiculoService {
     }
 
     public void deletarVeiculo(Integer id) {
+
+        buscarPorId(id);
+
+        if (movimentacaoRepository.existsByVeiculoIdAndDataSaidaIsNull(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Este veículo está estacionado agora. Registre a saída antes de excluir.");
+        }
+
+        // Apagar o veículo apagaria o histórico de pagamentos (faturamento)
+        if (movimentacaoRepository.existsByVeiculoId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Este veículo tem histórico de movimentações e não pode ser excluído, para não perder o faturamento.");
+        }
+
         repository.deleteById(id);
     }
 

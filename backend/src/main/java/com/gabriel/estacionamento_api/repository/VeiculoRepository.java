@@ -5,4 +5,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface VeiculoRepository extends JpaRepository<Veiculo, Integer> {
 
+    boolean existsByPlacaIgnoreCase(String placa);
+
+    boolean existsByPlacaIgnoreCaseAndIdNot(String placa, Integer id);
+
+    boolean existsByClienteId(Integer clienteId);
+
 }
