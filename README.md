@@ -1,72 +1,74 @@
-# 🅿️ ParkControl: Sistema de Estacionamento
+# 🅿️ ParkControl: Parking Management System
 
-Sistema para gerenciar um estacionamento: cadastro de clientes e veículos, registro de entrada e saída e cálculo do valor por tempo de permanência.
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-O projeto tem uma interface web em **React** que conversa com uma **API REST em Java (Spring Boot)** ligada a um banco **MySQL**. Também tem a versão de terminal em Java puro, onde o projeto começou.
+A system to manage a parking lot: register customers and vehicles, record check-ins and check-outs, and calculate the fee based on how long each vehicle stayed.
 
-> Projeto de estudo, feito para praticar Java, orientação a objetos, banco de dados e integração entre front-end e back-end.
+The project has a **React** web interface that talks to a **Java REST API (Spring Boot)** backed by a **MySQL** database. It also includes the original command-line version written in plain Java, where the project started.
 
-## Funcionalidades
+> A study project built to practice Java, object-oriented programming, databases, and front-end/back-end integration.
 
-- Cadastro, edição, pesquisa e exclusão de clientes
-- Cadastro de veículos ligados a um cliente
-- Registro de entrada e saída de veículos
-- Cálculo do valor por minutos, com opção de pacote
-- Dashboard com faturamento e ocupação
-- Mapa de vagas (50 vagas) com as livres e as ocupadas
-- Validação de CPF e de placa
-- Relatório mensal (versão de terminal)
+## Features
 
-## Tecnologias
+- Create, edit, search, and delete customers
+- Register vehicles linked to a customer
+- Record vehicle check-in and check-out
+- Fee calculated by the minute, with an optional flat-rate package
+- Dashboard with revenue and occupancy
+- Parking map (50 spots) showing free and occupied spots
+- CPF (Brazilian ID) and license plate validation
+- Monthly report (command-line version)
 
-| Parte | Tecnologias |
+## Tech stack
+
+| Part | Technologies |
 | --- | --- |
 | Front-end | React, Vite, JavaScript, CSS |
-| Back-end | Java 17, Spring Boot, Spring Data JPA, API REST |
-| Banco de dados | MySQL |
-| Versão de terminal | Java puro, Scanner, ArrayList |
+| Back-end | Java 17, Spring Boot, Spring Data JPA, REST API |
+| Database | MySQL |
+| Command-line version | Plain Java, Scanner, ArrayList |
 
-## Telas
+## Screenshots
 
 ### Dashboard
-![Dashboard com totais de clientes, veículos, vagas e faturamento](docs/dashboard.png)
+![Dashboard with totals for customers, vehicles, spots, and revenue](docs/dashboard.png)
 
-### Controle de vagas
-![Mapa das 50 vagas, livres em verde e ocupadas em vermelho](docs/controle-de-vagas.png)
+### Parking spots
+![Map of the 50 spots, free in green and occupied in red](docs/controle-de-vagas.png)
 
-### Movimentações
-![Registro de entrada e saída de veículos](docs/movimentacoes.png)
+### Check-ins and check-outs
+![Recording vehicle check-in and check-out](docs/movimentacoes.png)
 
-### Clientes
-![Lista de clientes com opções de editar e excluir](docs/clientes.png)
+### Customers
+![Customer list with edit and delete actions](docs/clientes.png)
 
-## Como rodar
+## Getting started
 
-### Pré-requisitos
+### Prerequisites
 
-- Java 17 ou mais novo
-- Node.js 20 ou mais novo
-- MySQL 8 com um banco chamado `estacionamento`
+- Java 17 or newer
+- Node.js 20 or newer
+- MySQL 8 with a database named `estacionamento`
 
 ### 1. Back-end (API)
 
-A senha do banco não fica no código. Ela vem de variáveis de ambiente (veja `backend/.env.example`):
+The database password is not stored in the code. It comes from environment variables (see `backend/.env.example`):
 
-| Variável | Obrigatória | Padrão |
+| Variable | Required | Default |
 | --- | --- | --- |
-| `DB_PASSWORD` | sim | |
-| `DB_USER` | não | `root` |
-| `DB_URL` | não | `jdbc:mysql://localhost:3306/estacionamento` |
+| `DB_PASSWORD` | yes | |
+| `DB_USER` | no | `root` |
+| `DB_URL` | no | `jdbc:mysql://localhost:3306/estacionamento` |
 
-No IntelliJ, configure em **Run > Edit Configurations > Environment variables**. Pelo terminal (PowerShell):
+In IntelliJ, set them under **Run > Edit Configurations > Environment variables**. From a terminal (PowerShell):
 
 ```powershell
 cd backend
-$env:DB_PASSWORD="sua-senha"
+$env:DB_PASSWORD="your-password"
 ./mvnw spring-boot:run
 ```
 
-A API sobe em `http://localhost:8080`.
+The API runs at `http://localhost:8080`.
 
 ### 2. Front-end
 
@@ -76,9 +78,9 @@ npm install
 npm run dev
 ```
 
-Abra o endereço que aparecer no terminal (normalmente `http://localhost:5173`).
+Open the address shown in the terminal (usually `http://localhost:5173`).
 
-### Versão de terminal
+### Command-line version
 
 ```bash
 cd console/src
@@ -86,21 +88,21 @@ javac *.java
 java Main
 ```
 
-## Estrutura
+## Project structure
 
 ```text
-backend/    API Java (Spring Boot + MySQL)
-frontend/   interface web em React
-console/    versão de terminal em Java puro
-docs/       imagens do README
+backend/    Java API (Spring Boot + MySQL)
+frontend/   React web interface
+console/    command-line version in plain Java
+docs/       README images
 ```
 
-## Próximos passos
+## Roadmap
 
-- [ ] Testes automatizados (JUnit)
-- [ ] Login para os funcionários
-- [ ] Deploy online do front e da API
+- [ ] Automated tests (JUnit)
+- [ ] Staff login
+- [ ] Deploy the front-end and API online
 
-## Autor
+## Author
 
 **Gabriel Oliveira** · [GitHub](https://github.com/gabriel-oliveira5)
